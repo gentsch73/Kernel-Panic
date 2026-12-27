@@ -45,42 +45,64 @@ static void kullanim(const char *program)
     exit(EXIT_FAILURE);
 }
 
-static Secenekler secenekleri_oku(int argc, char **argv)
+/* Komut satırı argümanlarını (command-line arguments) okuyup Secenekler yapısını (struct) doldurur */
+static Secenekler secenekleri_oku(int argc, char** argv)
 {
-    Secenekler sec = { 0 };
+    Secenekler sec = { 0 }; /* Tüm alanları sıfırla (zero-initialize) */
+
+    /* -v (ayrıntılı), -t (süre) ve -l (log yolu) bayraklarını (flags) sırayla oku */
     for (int c; (c = getopt(argc, argv, "vt:l:")) != -1; ) {
         switch (c) {
-        case 'v': sec.ayrintili = true; break;
-        case 'l': snprintf(sec.log, sizeof sec.log, "%s", optarg); break;
+        case 'v':
+            sec.ayrintili = true; /* Ayrıntılı çıktı (verbose) modunu aç */
+            break;
+        case 'l':
+            /* Log dosya yolunu güvenli şekilde kopyala (buffer overflow önlemi) */
+            snprintf(sec.log, sizeof sec.log, "%s", optarg);
+            break;
         case 't':
-            sec.sure_s = atoi(optarg);
-            if (sec.sure_s <= 0)
+            sec.sure_s = atoi(optarg); /* Metni tamsayıya çevir */
+            if (sec.sure_s <= 0)       /* 0 veya negatif süre girildiyse programı durdur */
                 olumcul("-t için pozitif bir tamsayı verin");
             break;
-        default: kullanim(argv[0]);
+        default:
+            kullanim(argv[0]); /* Geçersiz bayrakta kullanım bilgisini göster ve çık */
         }
     }
+
+    /* Bayraklardan sonra geriye tam olarak 1 adet ayar dosyası yolu kalmalı */
     if (optind != argc - 1)
         kullanim(argv[0]);
-    sec.ayar = argv[optind];
+    sec.ayar = argv[optind]; /* Ayar (config) dosyasının yolunu kaydet */
 
-    if (sec.log[0] == '\0') {          /* configs/deney1.conf -> logs/deney1.log */
-        const char *ad = strrchr(sec.ayar, '/');
-        ad = (ad != NULL) ? ad + 1 : sec.ayar;
-        size_t boy = strcspn(ad, ".");
+    /* Kullanıcı -l ile log dosyası vermediyse, ayar dosyasının adından otomatik log yolu üret */
+    if (sec.log[0] == '\0') {          /* Örnek: configs/deney1.conf -> logs/deney1.log */
+        const char* ad = strrchr(sec.ayar, '/'); /* Son '/' karakterini bul */
+        ad = (ad != NULL) ? ad + 1 : sec.ayar;   /* Klasör yolunu atla, sadece dosya adını al */
+        size_t boy = strcspn(ad, ".");           /* Uzantıdan ('.') önceki isim uzunluğunu bul */
+
+        /* logs klasörünü oluştur; klasör zaten varsa (EEXIST) hata verme */
         if (mkdir("logs", 0755) == -1 && errno != EEXIST)
             olumcul("logs klasörü oluşturulamadı: %s", strerror(errno));
+
+        /* "logs/<dosya_adi>.log" biçiminde tam yolu oluştur */
         snprintf(sec.log, sizeof sec.log, "logs/%.*s.log", (int)boy, ad);
     }
+
     return sec;
 }
 
-static void is_parcaciklarini_baslat(Sistem *s)
+/* Sistemdeki tüm iş parçacıklarını (threads) rollerine göre oluşturur ve başlatır */
+static void is_parcaciklarini_baslat(Sistem* s)
 {
     for (int i = 0; i < s->ip_sayisi; i++) {
-        IsParcacigi *ip = &s->ip[i];
+        IsParcacigi* ip = &s->ip[i]; /* Sıradaki iş parçacığı yapısının adresini al */
+
+        /* Rolüne göre üretici (producer) veya tüketici (consumer) fonksiyonuyla thread başlat */
         int hata = pthread_create(&ip->tutamak, NULL,
-                                  ip->rol == ROL_URETICI ? uretici_calis : tuketici_calis, ip);
+            ip->rol == ROL_URETICI ? uretici_calis : tuketici_calis, ip);
+
+        /* Thread oluşturma başarısız olursa hata kodunu metne çevirip programı sonlandır */
         if (hata != 0)
             olumcul("%s başlatılamadı: %s", ip->ad, strerror(hata));
     }
