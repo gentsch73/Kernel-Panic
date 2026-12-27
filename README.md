@@ -1,7 +1,7 @@
 # Üretici–Tüketici Sistemi ve Kilitlenme Analizi
 
 Sakarya Üniversitesi, Bilgisayar Mühendisliği Bölümü
-2026–2027 Güz, İşletim Sistemleri Dersi Projesi
+2026–2027 Güz Dönemi, İşletim Sistemleri Dersi Projesi
 
 Grup: **Kernel Panic**
 
