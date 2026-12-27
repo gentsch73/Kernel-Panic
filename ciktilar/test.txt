@@ -1,0 +1,24 @@
+1) Yapılandırma ayrıştırıcısı hatalı dosyaları reddediyor mu?
+  GEÇTİ  tanımsız tampon
+  GEÇTİ  sıfır boyutlu tampon
+  GEÇTİ  3'ten az iş parçacığı
+  GEÇTİ  eksik süre
+  GEÇTİ  sayı olmayan süre
+  GEÇTİ  iki kez tanımlı ip
+  GEÇTİ  aldığı tampona üretme
+2) Senaryolar: senkronizasyon doğru mu, kilitlenme sayısı beklendiği gibi mi?
+  GEÇTİ  ornek: kilitlenme=0, denetçi=temiz (beklenen: yok, temiz)
+  GEÇTİ  deney1: kilitlenme=0, denetçi=temiz (beklenen: yok, temiz)
+  GEÇTİ  deney2: kilitlenme=0, denetçi=temiz (beklenen: yok, temiz)
+  GEÇTİ  deney3: kilitlenme=34, denetçi=temiz (beklenen: var, temiz)
+  GEÇTİ  deney3b: kilitlenme=0, denetçi=temiz (beklenen: yok, temiz)
+  GEÇTİ  deney3c: kilitlenme=1, denetçi=temiz (beklenen: var, temiz)
+  GEÇTİ  deney3d: kilitlenme=0, denetçi=temiz (beklenen: yok, temiz)
+  GEÇTİ  deney4: kilitlenme=0, denetçi=temiz (beklenen: yok, temiz)
+  GEÇTİ  deney5: kilitlenme=0, denetçi=temiz (beklenen: yok, temiz)
+  GEÇTİ  deney5b: kilitlenme=17, denetçi=temiz (beklenen: var, temiz)
+  GEÇTİ  yaris: kilitlenme=0, denetçi=ihlal buldu (beklenen: yok, ihlal)
+3) Stres: bekleme süresi 0, kilitler açık
+  GEÇTİ  137526 ekleme+çıkarma, 68760.3 işlem/s, ihlal yok
+
+Bütün testler geçti.

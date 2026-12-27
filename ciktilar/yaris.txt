@@ -1,0 +1,110 @@
+Yapılandırma   : configs/yaris.conf
+Süre           : 2 s
+Kilit düzeni   : YOK (negatif kontrol: kritik bölge korumasız)
+Kilitlenmede   : raporla ve kurban seçerek çöz
+Tamponlar      : A[8]
+Üreticiler     :  P1(0ms)>A  P2(0ms)>A  P3(0ms)>A  P4(0ms)>A
+Tüketiciler    :  A>C1(0ms)  A>C2(0ms)  A>C3(0ms)  A>C4(0ms)
+Log dosyası    : logs/yaris.log
+
+       1       0.028  C1   bekliyor      A.öğe   
+       2       0.032  P3   üretti        A       öğe=1 değer=325 doluluk=1/8
+       3       0.032  C1   uyandı        A.öğe   bekleme=0.004ms
+       4       0.033  P3   üretti        A       öğe=2 değer=964 doluluk=2/8
+       5       0.034  P3   üretti        A       öğe=3 değer=584 doluluk=3/8
+       6       0.034  P3   üretti        A       öğe=4 değer=6 doluluk=4/8
+       7       0.035  P3   üretti        A       öğe=5 değer=845 doluluk=5/8
+       8       0.035  P3   üretti        A       öğe=6 değer=732 doluluk=6/8
+       9       0.036  P3   üretti        A       öğe=7 değer=883 doluluk=7/8
+      10       0.036  P3   üretti        A       öğe=8 değer=456 doluluk=8/8
+      11       0.036  P3   bekliyor      A.yer   
+      12       0.038  P2   bekliyor      A.yer   
+      13       0.039  P1   bekliyor      A.yer   
+      14       0.054  P4   bekliyor      A.yer   
+      15       0.057  C2   tüketti       A       öğe=2 değer=964 doluluk=6/8
+      16       0.057  P3   uyandı        A.yer   bekleme=0.021ms
+      17       0.062  C2   tüketti       A       öğe=3 değer=584 doluluk=5/8
+      18       0.062  P2   uyandı        A.yer   bekleme=0.025ms
+      19       0.064  C2   tüketti       A       öğe=4 değer=6 doluluk=4/8
+      20       0.064  P1   uyandı        A.yer   bekleme=0.026ms
+      21       0.065  C2   tüketti       A       öğe=5 değer=845 doluluk=3/8
+      22       0.066  P4   uyandı        A.yer   bekleme=0.012ms
+      23       0.067  C2   tüketti       A       öğe=6 değer=732 doluluk=2/8
+      24       0.067  C2   tüketti       A       öğe=7 değer=883 doluluk=1/8
+      25       0.067  C2   tüketti       A       öğe=8 değer=456 doluluk=0/8
+      26       0.068  C2   bekliyor      A.öğe   
+      27       0.069  C3   bekliyor      A.öğe   
+      28       0.070  C1   tüketti       A       öğe=1 değer=325 doluluk=7/8
+      29       0.070  C4   bekliyor      A.öğe   
+      30       0.072  P2   üretti        A       öğe=11 değer=967 doluluk=1/8
+      31       0.073  C2   uyandı        A.öğe   bekleme=0.005ms
+      32       0.075  P4   üretti        A       öğe=12 değer=579 doluluk=2/8
+      33       0.078  C2   tüketti       A       öğe=11 değer=967 doluluk=1/8
+      34       0.078  C2   bekliyor      A.öğe   
+      35       0.086  P2   üretti        A       öğe=13 değer=735 doluluk=2/8
+      36       0.087  C3   uyandı        A.öğe   bekleme=0.018ms
+      37       0.106  P2   üretti        A       öğe=14 değer=158 doluluk=3/8
+      38       0.106  C4   uyandı        A.öğe   bekleme=0.036ms
+      39       0.107  P2   üretti        A       öğe=15 değer=387 doluluk=4/8
+      40       0.108  C2   uyandı        A.öğe   bekleme=0.029ms
+  ... olayların tamamı log dosyasında (ekranda görmek için -v) ...
+[  1 s] A:-1094/8 | üretilen 276438, çıkan 276431 | bloke 3/8 (en uzun P3: 0.0 ms, A.yer) | kilitlenme 0
+
+==================== ÖZET ====================
+Çalışma süresi         : 2.01 s
+Verim (üretilen)       : 535629 öğe, 267115.6 öğe/s
+Verim (sistemden çıkan): 535624 öğe, 267113.1 öğe/s
+Tampon işlemi          : 1071245 ekleme+çıkarma, 534224.7 işlem/s
+Ortalama bekleme       : üretici 0.002 ms/işlem, tüketici 0.001 ms/işlem
+Bloke olma oranı       : %10.5 (bütün iş parçacıklarının ortalaması)
+CPU kullanımı          : %204.10 (tek çekirdek = %100), 691878 bağlam değişimi
+Kilitlenme             : 0 tespit, 0 çözüm, sıklık 0.0/dakika
+Dedektör               : 401155 denetim, ortalama 0.07 µs, en uzun 25.13 µs
+  önlenen yanlış alarm : 0 (döngü vardı, kilitlenme yoktu)
+Düşürülen öğe          : 0
+Tampon sınırı ihlali   : 528242
+
+İş parçacıkları (bekleme sütunları toplam saniye)
+  ad    rol           işlem  işlem/s  bloke%    yer s    öğe s  kilit s    ort.ms  en uzun ms  kurban
+  P1    üretici      133148  66400.3    10.9     0.22     0.00     0.00     0.002        3.59       0
+  P2    üretici      138613  69125.6    12.0     0.24     0.00     0.00     0.002        4.62       0
+  P3    üretici      129410  64536.1    10.9     0.22     0.00     0.00     0.002        4.09       0
+  P4    üretici      134458  67053.6    10.3     0.21     0.00     0.00     0.002        4.09       0
+  C1    tüketici     134762  67205.2    10.3     0.00     0.21     0.00     0.002        4.38       0
+  C2    tüketici     132573  66113.5     9.9     0.00     0.20     0.00     0.002        3.53       0
+  C3    tüketici     136458  68050.9     9.7     0.00     0.19     0.00     0.001        4.31       0
+  C4    tüketici     131831  65743.5    10.0     0.00     0.20     0.00     0.002        4.17       0
+
+Kaynak çekişmesi
+  kaynak         istek  bekleten  oran %  ort.bek.ms  en uz.kuy  ort.tutma ms
+  A.kilit           0         0      0.0       0.000          0      0.0000
+  A.yer        535630    202081     37.7       0.004          4
+  A.öğe        535624    199074     37.2       0.004          4
+
+Tamponlar ve Little yasası (L = X * W)
+  tampon   ort.doluluk L   çıkış hızı X (1/s)   ort.kalış W (ms)      X*W
+  A           -813.255             267109.1              0.016      4.326
+
+================ DENETÇİ RAPORU ===============
+  ihlal (log satırı 12) K2 Kritik bölge: P3 kilidi tutmadan ekledi
+  ihlal (log satırı 14) K2 Kritik bölge: P3 kilidi tutmadan ekledi
+  ihlal (log satırı 15) K2 Kritik bölge: P3 kilidi tutmadan ekledi
+  ihlal (log satırı 25) K4 FIFO sırası: C2 en eski öğeyi almadı
+  ihlal (log satırı 25) K3 Kapasite: C2 çıkarınca doluluk tutmadı
+  ihlal (log satırı 27) K4 FIFO sırası: C2 en eski öğeyi almadı
+  ihlal (log satırı 27) K3 Kapasite: C2 çıkarınca doluluk tutmadı
+  ihlal (log satırı 29) K4 FIFO sırası: C2 en eski öğeyi almadı
+  ihlal (log satırı 29) K3 Kapasite: C2 çıkarınca doluluk tutmadı
+  ihlal (log satırı 1666) K5 Öğe korunumu: C4 tamponda olmayan öğeyi çıkardı
+  ihlal (log satırı 1672) K5 Öğe korunumu: P1 olmayan ya da başka yerdeki öğeyi ekledi
+  ihlal (log satırı 2826) K5 Öğe korunumu: C3 tamponda olmayan öğeyi çıkardı
+  Öğe hesabı: 535629 giren = 535624 çıkan + 0 düşen + 0 elde + 5 tamponda
+  1873562 olay baştan oynatıldı.
+
+  K1 Karşılıklı dışlama             0 sınama       0 ihlal   SINANMADI
+  K2 Kritik bölge             1071253 sınama 1071253 ihlal   KALDI
+  K3 Kapasite                 1071253 sınama 1067020 ihlal   KALDI
+  K4 FIFO sırası               535624 sınama  459421 ihlal   KALDI
+  K5 Öğe korunumu             1071256 sınama   36248 ihlal   KALDI
+  K6 Kilitlenme raporları           1 sınama       0 ihlal   GEÇTİ
+  SONUÇ: SENKRONİZASYON HATASI VAR

@@ -1,0 +1,118 @@
+Yapılandırma   : configs/deney5.conf
+Süre           : 60 s
+Kilit düzeni   : ayrık (aynı anda tek kilit)
+Kilitlenmede   : raporla ve kurban seçerek çöz
+Tamponlar      : A[5] B[5]
+Üreticiler     :  P1(100ms)>A  P2(100ms)>A
+Dönüştürücüler :  A>C1(10ms)>B  A>C2(10ms)>B  B>C3(10ms)>A  B>C4(10ms)>A  B>C5(10ms)>A
+                  B>C6(10ms)>A  B>C7(10ms)>A  B>C8(10ms)>A
+Tüketiciler    :  A>C9(10ms)  A>C10(10ms)
+Log dosyası    : logs/deney5.log
+
+       1       0.031  C9   bekliyor      A.öğe   
+       2       0.035  C1   bekliyor      A.öğe   
+       3       0.037  C2   bekliyor      A.öğe   
+       4       0.038  C3   bekliyor      B.öğe   
+       5       0.039  C4   bekliyor      B.öğe   
+       6       0.040  C5   bekliyor      B.öğe   
+       7       0.041  C6   bekliyor      B.öğe   
+       8       0.042  C7   bekliyor      B.öğe   
+       9       0.043  C8   bekliyor      B.öğe   
+      10       0.050  C10  bekliyor      A.öğe   
+      11     100.184  P1   kilit-aldı    A       
+      12     100.184  P1   üretti        A       öğe=1 değer=713 doluluk=1/5
+      13     100.185  P1   kilit-bıraktı A
+      14     100.185  C9   uyandı        A.öğe   bekleme=100.154ms
+      15     100.213  C9   kilit-aldı    A       
+      16     100.221  C9   tüketti       A       öğe=1 değer=713 doluluk=0/5
+      17     100.221  C9   kilit-bıraktı A
+      18     100.227  P2   kilit-aldı    A       
+      19     100.228  P2   üretti        A       öğe=2 değer=967 doluluk=1/5
+      20     100.228  P2   kilit-bıraktı A
+      21     100.228  C1   uyandı        A.öğe   bekleme=100.194ms
+      22     100.278  C1   kilit-aldı    A       
+      23     100.279  C1   tüketti       A       öğe=2 değer=967 doluluk=0/5
+      24     100.279  C1   kilit-bıraktı A
+      25     110.370  C9   bekliyor      A.öğe   
+      26     110.427  C1   kilit-aldı    B       
+      27     110.427  C1   üretti        B       öğe=2 değer=902 doluluk=1/5
+      28     110.428  C1   kilit-bıraktı B
+      29     110.428  C3   uyandı        B.öğe   bekleme=110.390ms
+      30     110.448  C1   bekliyor      A.öğe   
+      31     110.462  C3   kilit-aldı    B       
+      32     110.462  C3   tüketti       B       öğe=2 değer=902 doluluk=0/5
+      33     110.462  C3   kilit-bıraktı B
+      34     120.613  C3   kilit-aldı    A       
+      35     120.614  C3   üretti        A       öğe=2 değer=707 doluluk=1/5
+      36     120.614  C3   kilit-bıraktı A
+      37     120.615  C2   uyandı        A.öğe   bekleme=120.578ms
+      38     120.633  C3   bekliyor      B.öğe   
+      39     120.699  C2   kilit-aldı    A       
+      40     120.699  C2   tüketti       A       öğe=2 değer=707 doluluk=0/5
+  ... olayların tamamı log dosyasında (ekranda görmek için -v) ...
+[  5 s] A:0/5 B:0/5 | üretilen 98, çıkan 98 | bloke 10/12 (en uzun C5: 272.4 ms, B.öğe) | kilitlenme 0
+[ 10 s] A:0/5 B:0/5 | üretilen 200, çıkan 199 | bloke 8/12 (en uzun C3: 282.8 ms, B.öğe) | kilitlenme 0
+[ 15 s] A:0/5 B:0/5 | üretilen 298, çıkan 298 | bloke 10/12 (en uzun C7: 272.4 ms, B.öğe) | kilitlenme 0
+[ 20 s] A:0/5 B:0/5 | üretilen 398, çıkan 398 | bloke 10/12 (en uzun C5: 263.4 ms, B.öğe) | kilitlenme 0
+[ 25 s] A:0/5 B:0/5 | üretilen 498, çıkan 498 | bloke 10/12 (en uzun C3: 254.0 ms, B.öğe) | kilitlenme 0
+[ 30 s] A:0/5 B:0/5 | üretilen 598, çıkan 598 | bloke 10/12 (en uzun C7: 245.8 ms, B.öğe) | kilitlenme 0
+[ 35 s] A:0/5 B:0/5 | üretilen 698, çıkan 698 | bloke 10/12 (en uzun C5: 237.3 ms, B.öğe) | kilitlenme 0
+[ 40 s] A:0/5 B:0/5 | üretilen 798, çıkan 798 | bloke 9/12 (en uzun C3: 226.6 ms, B.öğe) | kilitlenme 0
+[ 45 s] A:0/5 B:0/5 | üretilen 898, çıkan 897 | bloke 9/12 (en uzun C7: 217.3 ms, B.öğe) | kilitlenme 0
+[ 50 s] A:0/5 B:0/5 | üretilen 998, çıkan 997 | bloke 9/12 (en uzun C4: 286.8 ms, B.öğe) | kilitlenme 0
+[ 55 s] A:0/5 B:0/5 | üretilen 1098, çıkan 1097 | bloke 9/12 (en uzun C8: 276.3 ms, B.öğe) | kilitlenme 0
+
+==================== ÖZET ====================
+Çalışma süresi         : 60.00 s
+Verim (üretilen)       : 1196 öğe, 19.9 öğe/s
+Verim (sistemden çıkan): 1196 öğe, 19.9 öğe/s
+Tampon işlemi          : 7176 ekleme+çıkarma, 119.6 işlem/s
+Ortalama bekleme       : üretici 0.000 ms/işlem, tüketici 157.008 ms/işlem
+Bloke olma oranı       : %78.2 (bütün iş parçacıklarının ortalaması)
+CPU kullanımı          : %0.55 (tek çekirdek = %100), 11663 bağlam değişimi
+Kilitlenme             : 0 tespit, 0 çözüm, sıklık 0.0/dakika
+Dedektör               : 3636 denetim, ortalama 0.41 µs, en uzun 24.93 µs
+  önlenen yanlış alarm : 3633 (döngü vardı, kilitlenme yoktu)
+Düşürülen öğe          : 0
+Tampon sınırı ihlali   : 0
+
+İş parçacıkları (bekleme sütunları toplam saniye)
+  ad    rol           işlem  işlem/s  bloke%    yer s    öğe s  kilit s    ort.ms  en uzun ms  kurban
+  P1    üretici         598     10.0     0.0     0.00     0.00     0.00     0.000        0.06       0
+  P2    üretici         598     10.0     0.0     0.00     0.00     0.00     0.000        0.06       0
+  C1    dönüştürücü     598     10.0    89.8     0.00    53.89     0.00    90.116      100.19       0
+  C2    dönüştürücü     598     10.0    89.8     0.00    53.88     0.00    90.101      120.58       0
+  C3    dönüştürücü     200      3.3    96.6     0.00    57.96     0.00   289.805      291.41       0
+  C4    dönüştürücü     200      3.3    96.6     0.00    57.95     0.00   289.770      292.95       0
+  C5    dönüştürücü     199      3.3    96.6     0.00    57.97     0.00   291.299      291.42       0
+  C6    dönüştürücü     199      3.3    96.6     0.00    57.96     0.00   291.272      292.66       0
+  C7    dönüştürücü     199      3.3    96.6     0.00    57.97     0.00   291.306      310.75       0
+  C8    dönüştürücü     199      3.3    96.6     0.00    57.96     0.00   291.279      331.20       0
+  C9    tüketici        598     10.0    89.8     0.00    53.90     0.00    90.127      100.15       0
+  C10   tüketici        598     10.0    89.8     0.00    53.90     0.00    90.128      141.12       0
+
+Kaynak çekişmesi
+  kaynak         istek  bekleten  oran %  ort.bek.ms  en uz.kuy  ort.tutma ms
+  A.kilit        4784        38      0.8       0.018          1      0.0014
+  A.yer          2392         0      0.0       0.000          0
+  A.öğe          2396      2396    100.0      89.967          4
+  B.kilit        2392         0      0.0       0.000          0      0.0011
+  B.yer          1196         0      0.0       0.000          0
+  B.öğe          1202      1202    100.0     289.335          6
+
+Tamponlar ve Little yasası (L = X * W)
+  tampon   ort.doluluk L   çıkış hızı X (1/s)   ort.kalış W (ms)      X*W
+  A              0.003                 39.9              0.068      0.003
+  B              0.001                 19.9              0.066      0.001
+
+================ DENETÇİ RAPORU ===============
+  Öğe hesabı: 1196 giren = 1196 çıkan + 0 düşen + 0 elde + 0 tamponda
+  28752 olay baştan oynatıldı.
+
+  K1 Karşılıklı dışlama         14352 sınama       0 ihlal   GEÇTİ
+  K2 Kritik bölge                7176 sınama       0 ihlal   GEÇTİ
+  K3 Kapasite                    7176 sınama       0 ihlal   GEÇTİ
+  K4 FIFO sırası                 3588 sınama       0 ihlal   GEÇTİ
+  K5 Öğe korunumu                7179 sınama       0 ihlal   GEÇTİ
+  K6 Kilitlenme raporları           1 sınama       0 ihlal   GEÇTİ
+  SONUÇ: bütün kurallar sağlandı

@@ -1,0 +1,160 @@
+Yapılandırma   : configs/deney3.conf
+Süre           : 60 s
+Kilit düzeni   : iç içe, ZIT sıra (kilitlenmeye açık)
+Kilitlenmede   : raporla ve kurban seçerek çöz
+Tamponlar      : A[5] B[5]
+Üreticiler     :  P1(10ms)>A  P2(10ms)>A  P3(10ms)>B  P4(10ms)>B
+Dönüştürücüler :  A>C1(10ms)>B  A>C2(10ms)>B  B>C3(10ms)>A  B>C4(10ms)>A
+Tüketiciler    :  A>C5(10ms)
+Log dosyası    : logs/deney3.log
+
+       1       0.024  C1   bekliyor      A.öğe   
+       2       0.027  C2   bekliyor      A.öğe   
+       3       0.028  C3   bekliyor      B.öğe   
+       4       0.030  C4   bekliyor      B.öğe   
+       5       0.031  C5   bekliyor      A.öğe   
+       6      10.101  P1   kilit-aldı    A       
+       7      10.101  P1   üretti        A       öğe=1 değer=713 doluluk=1/5
+       8      10.102  P1   kilit-bıraktı A
+       9      10.102  C1   uyandı        A.öğe   bekleme=10.079ms
+      10      10.110  P4   kilit-aldı    B       
+      11      10.111  P4   üretti        B       öğe=3 değer=579 doluluk=1/5
+      12      10.111  P4   kilit-bıraktı B
+      13      10.111  C3   uyandı        B.öğe   bekleme=10.083ms
+      14      10.117  C1   kilit-aldı    A       
+      15      10.119  P2   bekliyor      A.kilit 
+      16      10.124  C3   kilit-aldı    B       
+      17      10.127  P3   bekliyor      B.kilit 
+      18      20.276  C3   bekliyor      A.kilit 
+      19      20.303  C1   bekliyor      B.kilit 
+
++== KİLİTLENME #1 (kilit döngüsü) ==  t=20.303 ms, tespit süresi 0.48 µs
+| Döngüsel bekleme : C1 --(B.kilit)--> C3 --(A.kilit)--> C1
+| Takılan          : 4 iş parçacığı
+|    P2   A.kilit bekliyor, 10.184 ms'dir bloke
+|    P3   B.kilit bekliyor, 10.176 ms'dir bloke
+|    C1   B.kilit bekliyor, 0.001 ms'dir bloke
+|    C3   A.kilit bekliyor, 0.106 ms'dir bloke
+| Kaynak çekişmesi : A.kilit sahibi C1, bekleyen 2; B.kilit sahibi C3, bekleyen 2
+| Çözüm            : kurban C3 bekleyişinden vazgeçirildi, 4 iş parçacığı kurtuldu
++==
+
+      21      20.366  P1   bekliyor      A.kilit 
+      22      20.370  P4   bekliyor      B.kilit 
+      23      20.376  C3   geri-aldı     A
+      24      20.377  C3   kilit-bıraktı B
+      25      20.377  P3   kilit-aldı    B       bekleme=10.250ms
+      26      20.388  C4   uyandı        B.öğe   bekleme=20.358ms
+      27      20.395  P3   üretti        B       öğe=2 değer=325 doluluk=2/5
+      28      20.397  C3   bekliyor      B.öğe   
+      29      20.407  C4   bekliyor      B.kilit 
+      30      20.411  P3   kilit-bıraktı B
+      31      20.412  C1   kilit-aldı    B       bekleme=0.109ms
+      32      20.413  C3   uyandı        B.öğe   bekleme=0.017ms
+      33      20.424  C1   tüketti       A       öğe=1 değer=713 doluluk=0/5
+      34      20.425  C1   üretti        B       öğe=1 değer=140 doluluk=3/5
+      35      20.425  C1   kilit-bıraktı B
+      36      20.425  P4   kilit-aldı    B       bekleme=0.055ms
+      37      20.426  C1   kilit-bıraktı A
+      38      20.426  P2   kilit-aldı    A       bekleme=10.307ms
+      39      20.431  C1   bekliyor      A.öğe   
+      40      20.433  P2   üretti        A       öğe=4 değer=967 doluluk=1/5
+      41      20.434  P4   üretti        B       öğe=6 değer=416 doluluk=4/5
+  ... olayların tamamı log dosyasında (ekranda görmek için -v) ...
+
++== KİLİTLENME #2 (kilit döngüsü) ==  t=30.592 ms, tespit süresi 0.37 µs
+| Döngüsel bekleme : C2 --(B.kilit)--> C4 --(A.kilit)--> C2
+| Takılan          : 6 iş parçacığı
+|    P3   B.yer bekliyor, 0.063 ms'dir bloke
+|    P4   B.yer bekliyor, 0.056 ms'dir bloke
+|    C2   B.kilit bekliyor, 0.000 ms'dir bloke
+|    C3   B.kilit bekliyor, 10.121 ms'dir bloke
+|    C4   A.kilit bekliyor, 0.003 ms'dir bloke
+|    C5   A.kilit bekliyor, 10.096 ms'dir bloke
+| Kaynak çekişmesi : A.kilit sahibi C2, bekleyen 2; B.kilit sahibi C4, bekleyen 2
+| Çözüm            : kurban C4 bekleyişinden vazgeçirildi, 6 iş parçacığı kurtuldu
++==
+
+
++== KİLİTLENME #3 (kilit döngüsü) ==  t=40.764 ms, tespit süresi 0.37 µs
+| Döngüsel bekleme : C3 --(A.kilit)--> C2 --(B.kilit)--> C3
+| Takılan          : 9 iş parçacığı
+|    P1   A.yer bekliyor, 10.062 ms'dir bloke
+|    P2   A.kilit bekliyor, 10.089 ms'dir bloke
+|    P3   B.yer bekliyor, 10.235 ms'dir bloke
+|    P4   B.yer bekliyor, 10.228 ms'dir bloke
+|    C1   A.öğe bekliyor, 20.333 ms'dir bloke
+|    C2   B.kilit bekliyor, 10.172 ms'dir bloke
+|    C3   A.kilit bekliyor, 0.000 ms'dir bloke
+|    C4   B.kilit bekliyor, 10.067 ms'dir bloke
+|    C5   A.kilit bekliyor, 20.268 ms'dir bloke
+| Kaynak çekişmesi : A.kilit sahibi C2, bekleyen 3; B.kilit sahibi C3, bekleyen 2
+| Çözüm            : kurban C3 bekleyişinden vazgeçirildi, 9 iş parçacığı kurtuldu
++==
+
+  ... sonraki kilitlenmelerin ayrıntısı log dosyasında ...
+[  5 s] A:4/5 B:4/5 | üretilen 479, çıkan 471 | bloke 6/9 (en uzun P3: 44.8 ms, B.yer) | kilitlenme 67
+[ 10 s] A:4/5 B:5/5 | üretilen 948, çıkan 939 | bloke 5/9 (en uzun P3: 55.1 ms, B.yer) | kilitlenme 124
+[ 15 s] A:4/5 B:4/5 | üretilen 1423, çıkan 1415 | bloke 6/9 (en uzun P4: 25.6 ms, B.yer) | kilitlenme 189
+[ 20 s] A:4/5 B:5/5 | üretilen 1893, çıkan 1884 | bloke 5/9 (en uzun P3: 37.2 ms, B.yer) | kilitlenme 251
+[ 25 s] A:5/5 B:5/5 | üretilen 2370, çıkan 2360 | bloke 5/9 (en uzun C2: 42.5 ms, B.yer) | kilitlenme 312
+[ 30 s] A:4/5 B:5/5 | üretilen 2845, çıkan 2836 | bloke 6/9 (en uzun P4: 58.1 ms, B.yer) | kilitlenme 387
+[ 35 s] A:5/5 B:5/5 | üretilen 3324, çıkan 3314 | bloke 5/9 (en uzun C2: 44.3 ms, B.yer) | kilitlenme 455
+[ 40 s] A:4/5 B:5/5 | üretilen 3797, çıkan 3788 | bloke 7/9 (en uzun C1: 64.5 ms, B.yer) | kilitlenme 524
+[ 45 s] A:4/5 B:5/5 | üretilen 4257, çıkan 4248 | bloke 7/9 (en uzun C1: 57.2 ms, B.yer) | kilitlenme 580
+[ 50 s] A:4/5 B:4/5 | üretilen 4733, çıkan 4725 | bloke 7/9 (en uzun C1: 50.3 ms, B.yer) | kilitlenme 646
+[ 55 s] A:4/5 B:5/5 | üretilen 5205, çıkan 5196 | bloke 6/9 (en uzun P4: 59.3 ms, B.yer) | kilitlenme 711
+
+==================== ÖZET ====================
+Çalışma süresi         : 60.00 s
+Verim (üretilen)       : 5677 öğe, 94.6 öğe/s
+Verim (sistemden çıkan): 5668 öğe, 94.5 öğe/s
+Tampon işlemi          : 21971 ekleme+çıkarma, 366.2 işlem/s
+Ortalama bekleme       : üretici 32.067 ms/işlem, tüketici 16.422 ms/işlem
+Bloke olma oranı       : %67.1 (bütün iş parçacıklarının ortalaması)
+CPU kullanımı          : %1.31 (tek çekirdek = %100), 43405 bağlam değişimi
+Kilitlenme             : 767 tespit, 767 çözüm, sıklık 767.0/dakika
+  türü                 : 767 kilit döngüsü, 0 tampon kaynaklı
+  ilk kilitlenme       : 20.303 ms
+Dedektör               : 18222 denetim, ortalama 0.29 µs, en uzun 144.66 µs
+  önlenen yanlış alarm : 15963 (döngü vardı, kilitlenme yoktu)
+Düşürülen öğe          : 0
+Tampon sınırı ihlali   : 0
+
+İş parçacıkları (bekleme sütunları toplam saniye)
+  ad    rol           işlem  işlem/s  bloke%    yer s    öğe s  kilit s    ort.ms  en uzun ms  kurban
+  P1    üretici        1994     33.2    66.1    39.11     0.00     0.52    19.875       40.80       0
+  P2    üretici        1987     33.1    66.2    39.11     0.00     0.59    19.983       40.83       0
+  P3    üretici         842     14.0    85.7    47.35     0.00     4.07    61.062       81.40       0
+  P4    üretici         854     14.2    85.5    47.57     0.00     3.72    60.061       81.70       0
+  C1    dönüştürücü     906     15.1    84.6    50.72     0.03     0.01    56.034       81.84       0
+  C2    dönüştürücü     905     15.1    84.6    50.74     0.02     0.02    56.113       81.55       0
+  C3    dönüştürücü    1760     29.3    63.7    38.06     0.01     0.12    21.702       40.52     375
+  C4    dönüştürücü    1742     29.0    63.7    37.99     0.02     0.20    21.934       40.70     392
+  C5    tüketici       5668     94.5     4.0     0.00     0.02     2.36     0.419       20.45       0
+
+Kaynak çekişmesi
+  kaynak         istek  bekleten  oran %  ort.bek.ms  en uz.kuy  ort.tutma ms
+  A.kilit       15729      3878     24.7       0.898          3      1.1772
+  A.yer          8254      8245     99.9      18.711          4
+  A.öğe          7481         6      0.1      11.922          3
+  B.kilit        7777      2585     33.2       3.149          3      5.5891
+  B.yer          3510      3505     99.9      56.028          4
+  B.öğe          4271         3      0.1      10.152          2
+
+Tamponlar ve Little yasası (L = X * W)
+  tampon   ort.doluluk L   çıkış hızı X (1/s)   ort.kalış W (ms)      X*W
+  A              4.245                124.6             34.047      4.244
+  B              4.560                 58.4             78.070      4.557
+
+================ DENETÇİ RAPORU ===============
+  Öğe hesabı: 5677 giren = 5668 çıkan + 0 düşen + 0 elde + 9 tamponda
+  98958 olay baştan oynatıldı.
+
+  K1 Karşılıklı dışlama         45478 sınama       0 ihlal   GEÇTİ
+  K2 Kritik bölge               21971 sınama       0 ihlal   GEÇTİ
+  K3 Kapasite                   21971 sınama       0 ihlal   GEÇTİ
+  K4 FIFO sırası                10981 sınama       0 ihlal   GEÇTİ
+  K5 Öğe korunumu               21974 sınama       0 ihlal   GEÇTİ
+  K6 Kilitlenme raporları         768 sınama       0 ihlal   GEÇTİ
+  SONUÇ: bütün kurallar sağlandı
